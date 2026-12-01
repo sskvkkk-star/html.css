@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бизнес — Современные решения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #FDC657;
+      --dark: #222222;
+      --text: #666666;
+      --light: #f8f8f8;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--white);
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: var(--dark);
+      font-weight: 600;
+      border-radius: 4px;
+      transition: 0.3s;
+    }
+    .btn:hover { background: #f0b93a; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--white);
+      color: var(--white);
+    }
+    .btn-outline:hover { background: var(--white); color: var(--dark); }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--white);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+      z-index: 1000;
+      padding: 18px 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 32px; list-style: none; }
+    nav a { font-weight: 500; color: var(--dark); transition: 0.3s; }
+    nav a:hover { color: var(--accent); }
+    .mobile-menu { display: none; font-size: 24px; cursor: pointer; }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      text-align: center;
+      padding-top: 80px;
+    }
+    .hero h1 {
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin: 0 auto 35px;
+      opacity: 0.9;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; }
+
+    /* Sections */
+    section { padding: 100px 0; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .section-title h2 {
+      font-size: 40px;
+      color: var(--dark);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .section-title p { max-width: 550px; margin: 0 auto; }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .service-card {
+      background: var(--light);
+      padding: 40px 30px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+    .service-card h3 { color: var(--dark); font-size: 22px; margin-bottom: 12px; }
+    .service-card .num {
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    /* Features */
+    .features { background: var(--light); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .feature-item { text-align: center; }
+    .feature-item .icon {
+      width: 70px; height: 70px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 28px;
+    }
+    .feature-item h3 { color: var(--dark); margin-bottom: 10px; }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+    .team-card {
+      text-align: center;
+      background: var(--light);
+      padding: 30px 20px;
+      border-radius: 8px;
+    }
+    .team-card .avatar {
+      width: 140px; height: 140px;
+      background: #ddd;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      color: #999;
+    }
+    .team-card h3 { color: var(--dark); }
+    .team-card span { color: var(--accent); font-weight: 500; }
+
+    /* Why Us */
+    .why-us { background: var(--dark); color: var(--white); }
+    .why-us .section-title h2 { color: var(--white); }
+    .why-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .why-item .num {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 50px;
+    }
+    .why-item h3 { color: var(--white); margin-bottom: 8px; }
+
+    /* Testimonials */
+    .testimonials { text-align: center; }
+    .testimonial-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--light);
+      padding: 50px 40px;
+      border-radius: 12px;
+    }
+    .testimonial-card p {
+      font-size: 20px;
+      font-style: italic;
+      margin-bottom: 25px;
+      color: var(--dark);
+    }
+    .testimonial-card h4 { color: var(--dark); }
+    .testimonial-card span { color: var(--text); }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #aaa;
+      padding: 70px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    footer h3 { color: var(--white); margin-bottom: 20px; font-size: 18px; }
+    footer ul { list-style: none; }
+    footer ul li { margin-bottom: 10px; }
+    footer a:hover { color: var(--accent); }
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #333;
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .services-grid, .features-grid, .team-grid, .why-list, .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero h1 { font-size: 48px; }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .mobile-menu { display: block; }
+      .services-grid, .features-grid, .team-grid, .why-list, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 36px; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      section { padding: 70px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Tri<span>O</span></div>
+      <nav>
+        <ul>
+          <li><a href="#home">Главная</a></li>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#features">Возможности</a></li>
+          <li><a href="#team">Команда</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="mobile-menu">☰</div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Создайте свой <span>бренд</span></h1>
+      <p>Адаптивный и современный дизайн. Выглядит профессионально и элегантно на всех устройствах.</p>
+      <div class="hero-btns">
+        <a href="#services" class="btn">Начать работу</a>
+        <a href="#contact" class="btn btn-outline">Узнать больше</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Бизнес-стратегии</h2>
+        <p>Комплексные решения для роста и развития вашей компании</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="num">01</div>
+          <h3>Рыночные стратегии</h3>
+          <p>Анализ рынка и разработка эффективных стратегий продвижения для вашего бизнеса.</p>
+        </div>
+        <div class="service-card">
+          <div class="num">02</div>
+          <h3>Конкурентный анализ</h3>
+          <p>Изучение конкурентов и выявление ваших преимуществ на рынке.</p>
+        </div>
+        <div class="service-card">
+          <div class="num">03</div>
+          <h3>Финансовые факторы</h3>
+          <p>Оптимизация затрат и планирование финансовых потоков компании.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Лучшие возможности</h2>
+        <p>Всё необходимое для успешного развития в одном месте</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="icon">★</div>
+          <h3>Лучший поток</h3>
+          <p>Всё, что нужно вашим клиентам и партнёрам — в удобном и понятном формате.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">♪</div>
+          <h3>Рекомендации</h3>
+          <p>Персональные предложения на основе анализа предпочтений аудитории.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">▶</div>
+          <h3>Наслаждайтесь результатом</h3>
+          <p>Получайте удовольствие от качественной работы и растущих показателей.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="container">
+      <div class="section-title">
+        <h2>Члены нашей компании</h2>
+        <p>Мы — креативное агентство, которое стремится к совершенству</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">👤</div>
+          <h3>Алексей Иванов</h3>
+          <span>Основатель</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">👤</div>
+          <h3>Мария Петрова</h3>
+          <span>Со-основатель</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar">👤</div>
+          <h3>Дмитрий Смирнов</h3>
+          <span>CEO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-us">
+    <div class="container">
+      <div class="section-title">
+        <h2>Всё лучшее, что вам нужно</h2>
+        <p>Мы создаём новые компании и улучшаем существующие</p>
+      </div>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="num">01</div>
+          <div>
+            <h3>Маркетинг, ориентированный на результат</h3>
+            <p>Стратегии, которые приносят измеримый рост и новые клиенты.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="num">02</div>
+          <div>
+            <h3>Дизайн, ориентированный на пользователя</h3>
+            <p>Интерфейсы, которые нравятся людям и конвертируют посетителей.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="num">03</div>
+          <div>
+            <h3>Необходимые приложения</h3>
+            <p>Инструменты и интеграции, которые упрощают ежедневную работу.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="num">04</div>
+          <div>
+            <h3>Генерация лидов</h3>
+            <p>Системы привлечения целевой аудитории и увеличения продаж.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>Отзывы клиентов</h2>
+      </div>
+      <div class="testimonial-card">
+        <p>«Это абсолютно лучшая тема, которую я когда-либо использовал. Качество дизайна превосходное. Время ответа на запросы — невероятное.»</p>
+        <h4>Анна Козлова</h4>
+        <span>Frontend-разработчик</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Бронирование</h3>
+          <p>Max Weatherall. Productions<br>
+          562 Sycamore Circle<br>
+          Atlanta, GA 30342<br>
+          Тел: +920 364 426<br>
+          Email: your@example.com</p>
+        </div>
+        <div>
+          <h3>Ссылки</h3>
+          <ul>
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#team">О нас</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Последние статьи</h3>
+          <ul>
+            <li><a href="#">Работа с вдохновением</a></li>
+            <li><a href="#">Создание электронных битов</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Будьте на связи</h3>
+          <p>Введите email и получайте последние новости от нас.</p>
+          <form style="margin-top:15px;">
+            <input type="email" placeholder="Ваш email" style="padding:12px; width:100%; border:none; border-radius:4px; margin-bottom:10px;">
+            <button type="submit" class="btn" style="width:100%;">Подписаться</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        Copyright © 2026 TRIO — Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
